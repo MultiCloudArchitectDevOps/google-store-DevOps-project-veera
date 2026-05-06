@@ -2,9 +2,9 @@ name: CI/CD for Shopping Site (Frontend + Backend)
 
 
 on:
-  push:
-    branches:
-      - main
+  # push:
+  #   branches:
+  #     - main
 
 env:
   AWS_REGION: us-east-1
