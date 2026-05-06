@@ -1,3 +1,7 @@
 flask
-flask_cors
 pymysql
+mysql-connector-python
+werkzeug
+flask-mail
+python-dotenv
+cryptography
