@@ -652,7 +652,7 @@ def login_request():
             sender=app.config["MAIL_USERNAME"],
             recipients=[email],
         )
-        msg.body = f"Your login OTP is {otp}. It expires in 5 minutes."
+        msg.body = f"Hi, welcome to Multicloud DevOps by Veera Sir Naresh IT  Your login OTP for our ecomerse website  {otp}. It expires in 5 minutes."
         mail.send(msg)
         return jsonify({"message": "OTP sent to email", "otp_required": True}), 200
     except Exception as exc:
