@@ -366,6 +366,30 @@
     .form-grid button { border: 0; border-radius: 6px; padding: 11px; background: var(--blue); color: #fff; font-weight: 700; cursor: pointer; }
     .form-grid button.secondary { background:#eef4ff; color:var(--blue); }
     .auth-note { color:var(--muted); font-size:13px; line-height:1.45; }
+    .payment-options { display:grid; gap:10px; margin:14px 0; }
+    .payment-option {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#fff;
+      padding:12px 14px;
+      text-align:left;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .payment-option.active { border-color:var(--blue); background:#eef4ff; }
+    .payment-summary {
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#f8fafc;
+      padding:12px 14px;
+      display:grid;
+      gap:6px;
+      margin-bottom:12px;
+    }
 
     @media (max-width: 900px) {
       .topbar-inner { grid-template-columns: 1fr; gap: 10px; }
@@ -547,6 +571,43 @@
     </div>
   </div>
 
+  <div class="auth-modal" id="paymentModal">
+    <div class="auth-card">
+      <div class="auth-head">
+        <div>
+          <h2>Choose payment</h2>
+          <p>Complete payment first, then we will place the order and send the receipt email.</p>
+        </div>
+        <button class="icon-only" id="closePayment"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="payment-summary">
+        <strong id="paymentUserName">Customer</strong>
+        <div class="auth-note" id="paymentUserEmail">Email</div>
+        <div class="total-row"><span>Total to pay</span><span id="paymentTotal">Rs 0</span></div>
+      </div>
+      <div class="payment-options">
+        <button class="payment-option active" type="button" data-payment-method="UPI">
+          <span><strong>UPI</strong><br><span class="auth-note">Google Pay, PhonePe, Paytm</span></span>
+          <span class="material-symbols-outlined">qr_code_2</span>
+        </button>
+        <button class="payment-option" type="button" data-payment-method="Card">
+          <span><strong>Card</strong><br><span class="auth-note">Credit or debit card</span></span>
+          <span class="material-symbols-outlined">credit_card</span>
+        </button>
+        <button class="payment-option" type="button" data-payment-method="Net Banking">
+          <span><strong>Net Banking</strong><br><span class="auth-note">Pay from your bank</span></span>
+          <span class="material-symbols-outlined">account_balance</span>
+        </button>
+      </div>
+      <div class="form-grid">
+        <input id="paymentAddress" type="text" placeholder="Delivery address">
+        <input id="paymentPhone" type="tel" placeholder="Phone number">
+        <button id="confirmPaymentBtn" type="button">Pay now and place order</button>
+      </div>
+      <div class="status" id="paymentStatus"></div>
+    </div>
+  </div>
+
   <script>
     const API_BASE = '/api';
     const USER_KEY = 'googleStoreUser';
@@ -565,6 +626,7 @@
 
     let cart = {};
     let historyLoadedForEmail = '';
+    let selectedPaymentMethod = 'UPI';
     const fmt = value => '₹' + Number(value || 0).toLocaleString('en-IN');
     const byId = id => products.find(product => product.id === id);
 
@@ -573,6 +635,10 @@
         return JSON.parse(localStorage.getItem(USER_KEY) || 'null');
       } catch (e) {}
       return null;
+    }
+    function getDisplayName(user = getCurrentUser()) {
+      if (!user) return 'Customer';
+      return user.full_name || user.username || user.email || 'Customer';
     }
     function requireUser() {
       const user = getCurrentUser();
@@ -594,6 +660,31 @@
       document.getElementById('verifyLoginSubmit').style.display = 'none';
       document.getElementById('verifySignupSubmit').style.display = 'none';
       document.getElementById('authStatus').textContent = '';
+    }
+    function setPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      document.querySelectorAll('[data-payment-method]').forEach(button => {
+        button.classList.toggle('active', button.dataset.paymentMethod === method);
+      });
+    }
+    function openPaymentModal() {
+      if (!Object.keys(cart).length) {
+        setStatus('Add items before payment.');
+        return;
+      }
+      const user = requireUser();
+      document.getElementById('paymentUserName').textContent = getDisplayName(user);
+      document.getElementById('paymentUserEmail').textContent = user.email;
+      document.getElementById('paymentAddress').value = user.address || '';
+      document.getElementById('paymentPhone').value = user.phone || '';
+      document.getElementById('paymentTotal').textContent = document.getElementById('cartTotal').textContent;
+      document.getElementById('paymentStatus').textContent = '';
+      setPaymentMethod(selectedPaymentMethod);
+      document.getElementById('paymentModal').classList.add('open');
+    }
+    function closePaymentModal() {
+      document.getElementById('paymentModal').classList.remove('open');
+      document.getElementById('paymentStatus').textContent = '';
     }
     function renderHistoryGroup(targetId, items, renderItem, emptyText) {
       const target = document.getElementById(targetId);
@@ -821,7 +912,7 @@
     }
     function setStatus(text) {
       document.getElementById('cartStatus').textContent = text;
-      setTimeout(() => document.getElementById('cartStatus').textContent = '', 3500);
+      setTimeout(() => document.getElementById('cartStatus').textContent = '', 8000);
     }
     function setAuthMode(mode) {
       const isSignup = mode === 'signup';
@@ -843,20 +934,23 @@
         if (focusTarget) focusTarget.focus();
       }, 50);
     }
-    async function placeOrder() {
+    async function placeOrder(paymentMethod = selectedPaymentMethod) {
       if (!Object.keys(cart).length) return setStatus('Add items before placing order.');
       const user = requireUser();
+      const shippingAddress = document.getElementById('paymentAddress').value.trim() || user.address || 'Address not provided';
+      const shippingPhone = document.getElementById('paymentPhone').value.trim() || user.phone || '';
       const res = await fetch(`${API_BASE}/orders`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           email: user.email,
-          shipping_name: user.full_name || user.username || 'Store Customer',
-          shipping_address: user.address || 'Address not provided',
-          shipping_phone: user.phone || '',
-          payment_method: 'Cash on Delivery',
-          payment_status: 'pending',
-          payment_notes: 'Order placed from Store home page'
+          shipping_name: getDisplayName(user),
+          shipping_address: shippingAddress,
+          shipping_phone: shippingPhone,
+          payment_method: paymentMethod,
+          payment_status: 'paid',
+          transaction_reference: `${paymentMethod.replace(/\s+/g, '-')}-${Date.now()}`,
+          payment_notes: `Paid from Store home page via ${paymentMethod}`
         })
       });
       const data = await res.json();
@@ -864,15 +958,17 @@
       cart = {};
       renderCart();
       setStatus(`Order #${data.order_id} placed. ${data.email_message || 'Receipt email updated.'}`);
+      document.getElementById('paymentStatus').textContent = data.email_message || 'Payment done and order placed.';
       historyLoadedForEmail = '';
       loadHistory(true).catch(() => {});
+      closePaymentModal();
     }
 
     function loadUser() {
       try {
         const user = getCurrentUser();
         if (user && user.email) {
-          document.getElementById('loginLabel').textContent = user.username || user.email;
+          document.getElementById('loginLabel').textContent = getDisplayName(user);
           document.getElementById('signupBtn').style.display = 'none';
           document.getElementById('logoutBtn').style.display = '';
         } else {
@@ -953,7 +1049,7 @@
     async function finishAuth(user) {
       localStorage.setItem(USER_KEY, JSON.stringify(user));
       localStorage.removeItem(PENDING_AUTH_EMAIL_KEY);
-      document.getElementById('loginLabel').textContent = user.username || user.email;
+      document.getElementById('loginLabel').textContent = getDisplayName(user);
       document.getElementById('signupBtn').style.display = 'none';
       document.getElementById('logoutBtn').style.display = '';
       document.getElementById('authModal').classList.remove('open');
@@ -982,7 +1078,10 @@
       cart = {};
       renderCart();
     };
-    document.getElementById('checkoutBtn').onclick = () => placeOrder().catch(err => setStatus(err.message));
+    document.getElementById('checkoutBtn').onclick = () => {
+      try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
+      openPaymentModal();
+    };
     document.getElementById('loginBtn').onclick = () => {
       const user = getCurrentUser();
       if (user && user.email) {
@@ -1005,6 +1104,15 @@
       try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
       showHistorySection();
     };
+    document.getElementById('closePayment').onclick = closePaymentModal;
+    document.getElementById('confirmPaymentBtn').onclick = () => {
+      placeOrder(selectedPaymentMethod).catch(err => {
+        document.getElementById('paymentStatus').textContent = err.message;
+      });
+    };
+    document.querySelectorAll('[data-payment-method]').forEach(button => {
+      button.onclick = () => setPaymentMethod(button.dataset.paymentMethod);
+    });
     document.getElementById('closeAuth').onclick = () => document.getElementById('authModal').classList.remove('open');
     document.getElementById('loginTab').onclick = () => setAuthMode('login');
     document.getElementById('signupTab').onclick = () => setAuthMode('signup');
@@ -1029,6 +1137,9 @@
     loadHistory().catch(() => {});
     const launchAuth = new URLSearchParams(window.location.search).get('auth');
     if (launchAuth === 'login' || launchAuth === 'signup') openAuth(launchAuth);
+    document.getElementById('paymentModal').addEventListener('click', event => {
+      if (event.target.id === 'paymentModal') closePaymentModal();
+    });
   </script>
 </body>
 </html>
