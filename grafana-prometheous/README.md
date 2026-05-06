@@ -31,6 +31,10 @@ kubectl get secret -n prometheus stable-grafana \
 kubectl get pods -n prometheus
 kubectl get svc -n prometheus
 ```
+# sample queries
+```
+sum(rate(container_cpu_usage_seconds_total{container!="",pod!=""}[5m])) by (pod)
+```
 Notes:
 - Replace the release name `stable` with a more descriptive release name if desired.
 - Editing the services with `kubectl edit svc` lets you change ports, annotations, or type (e.g., to `NodePort`/`LoadBalancer`) as needed.
