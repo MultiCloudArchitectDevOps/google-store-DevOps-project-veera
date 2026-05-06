@@ -33,7 +33,9 @@ kubectl get svc -n prometheus
 ```
 # sample queries
 ```
-sum(rate(container_cpu_usage_seconds_total{container!="",pod!=""}[5m])) by (pod)
+sum(rate(container_cpu_usage_seconds_total{container!="",pod!=""}[5m])) by (pod) #pod cpu
+
+100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) #node cpu
 ```
 Notes:
 - Replace the release name `stable` with a more descriptive release name if desired.
