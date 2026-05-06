@@ -99,6 +99,10 @@
       cursor: pointer;
       padding: 8px 4px;
     }
+    .nav-btn.logged-in {
+      color: var(--blue);
+      font-weight: 700;
+    }
     .cart-count {
       min-width: 20px;
       height: 20px;
@@ -616,8 +620,8 @@
     const products = [
       { id: 'home-buds', name: 'Neckband Earphones', price: 1299, image: 'https://cdn.tmobile.com/content/dam/t-mobile/en-p/accessories/840244604554/840244604554-frontimage.png', sub: 'Widest Range', deal: 'Up to 90% Off' },
       { id: 'home-watch', name: 'Classic Digital Watch', price: 2199, image: 'https://m.media-amazon.com/images/I/61ybeKQto8L._AC_UY1000_.jpg', sub: 'Top Offers', deal: 'Up to 10% Off' },
-      { id: 'home-cars', name: 'Mini Racing Cars', price: 799, image: 'https://m.media-amazon.com/images/I/81KN3FsVWPL.jpg', sub: 'Popular', deal: 'Top Rated' },
-      { id: 'home-dryfruit', name: 'Premium Dry Fruits', price: 999, image: 'https://m.media-amazon.com/images/I/81+izdijK8L.jpg', sub: 'Top Deals', deal: 'Top Rated' },
+      { id: 'home-cars', name: 'Mini Racing Cars', price: 799, image: 'https://5.imimg.com/data5/SELLER/Default/2025/7/529541600/CA/PV/XO/240648152/26-1000x1000.jpg', sub: 'Popular', deal: 'Top Rated' },
+      { id: 'home-dryfruit', name: 'Premium Dry Fruits', price: 999, image: 'https://tse3.mm.bing.net/th/id/OIP.qq15sTtaZ_LzPWs878W50AHaJ4?pid=Api&P=0&h=180', sub: 'Top Deals', deal: 'Top Rated' },
       { id: 'home-pixel10', name: 'Pixel 10 Pro', price: 99800, image: 'https://www.lesmobiles.com/upload/media/Google_Pixel-10-Pro-concept_intro.jpg', sub: 'AI camera phone', deal: 'Bank Offer' },
       { id: 'home-pixelbook', name: 'Pixelbook Go', price: 84999, image: 'https://www.principledtechnologies.com/benchmarkxprt/spotlight/wp-content/uploads/2019/11/Google-Pixelbook-Go_Face.png', sub: 'Chromebook', deal: 'Hot Deal' },
       { id: 'home-nest', name: 'Nest Audio', price: 8999, image: 'https://static1.xdaimages.com/wordpress/wp-content/uploads/2023/03/google-nest-audio-on-transparent-background.png', sub: 'Smart speaker', deal: 'Free Delivery' },
@@ -786,6 +790,7 @@
       localStorage.removeItem(USER_KEY);
       localStorage.removeItem(PENDING_AUTH_EMAIL_KEY);
       historyLoadedForEmail = '';
+      document.getElementById('loginBtn').classList.remove('logged-in');
       document.getElementById('loginLabel').textContent = 'Login';
       document.getElementById('signupBtn').style.display = '';
       document.getElementById('logoutBtn').style.display = 'none';
@@ -968,10 +973,12 @@
       try {
         const user = getCurrentUser();
         if (user && user.email) {
+          document.getElementById('loginBtn').classList.add('logged-in');
           document.getElementById('loginLabel').textContent = getDisplayName(user);
           document.getElementById('signupBtn').style.display = 'none';
           document.getElementById('logoutBtn').style.display = '';
         } else {
+          document.getElementById('loginBtn').classList.remove('logged-in');
           document.getElementById('loginLabel').textContent = 'Login';
           document.getElementById('signupBtn').style.display = '';
           document.getElementById('logoutBtn').style.display = 'none';
@@ -1049,6 +1056,7 @@
     async function finishAuth(user) {
       localStorage.setItem(USER_KEY, JSON.stringify(user));
       localStorage.removeItem(PENDING_AUTH_EMAIL_KEY);
+      document.getElementById('loginBtn').classList.add('logged-in');
       document.getElementById('loginLabel').textContent = getDisplayName(user);
       document.getElementById('signupBtn').style.display = 'none';
       document.getElementById('logoutBtn').style.display = '';
