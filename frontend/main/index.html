@@ -156,8 +156,14 @@
       gap: 5px;
       padding: 0 4px 10px;
       border-bottom: 4px solid transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
       font-size: 13px;
       font-weight: 500;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
     }
     .category:hover, .category.active { color: var(--blue); border-color: var(--blue); }
     .cat-icon {
@@ -292,6 +298,7 @@
       font-weight: 700;
       color: #111827;
       background: #fff;
+      cursor: pointer;
     }
     .service-card .material-symbols-outlined { color: var(--blue); margin-bottom: 6px; }
 
@@ -392,7 +399,8 @@
       <nav class="nav-actions">
         <button class="nav-btn" id="loginBtn"><span class="material-symbols-outlined">account_circle</span><span id="loginLabel">Login</span></button>
         <button class="nav-btn" id="signupBtn"><span class="material-symbols-outlined">person_add</span>Sign up</button>
-        <a class="nav-btn" href="/googlepay"><span class="material-symbols-outlined">payments</span>Pay</a>
+        <button class="nav-btn" id="logoutBtn" style="display:none"><span class="material-symbols-outlined">logout</span>Logout</button>
+        <button class="nav-btn" id="ordersBtn"><span class="material-symbols-outlined">receipt_long</span>Orders</button>
         <button class="nav-btn" id="cartBtn"><span class="material-symbols-outlined">shopping_cart</span>Cart <span class="cart-count" id="cartCount">0</span></button>
       </nav>
     </div>
@@ -403,15 +411,15 @@
     <div class="project-card"><span>Project:</span> kubernetes-veeraops-ecommerce-microservices-app</div>
     <section class="category-rail" aria-label="Categories">
       <a class="category active" href="/"><span class="cat-icon material-symbols-outlined">storefront</span><span class="cat-label">For You</span></a>
-      <a class="category" href="/googleclothes"><span class="cat-icon material-symbols-outlined">checkroom</span><span class="cat-label">Fashion</span></a>
-      <a class="category" href="/phones"><span class="cat-icon material-symbols-outlined">smartphone</span><span class="cat-label">Mobiles</span></a>
-      <a class="category" href="/earphones"><span class="cat-icon material-symbols-outlined">headphones</span><span class="cat-label">Audio</span></a>
-      <a class="category" href="/electronics"><span class="cat-icon material-symbols-outlined">devices</span><span class="cat-label">Electronics</span></a>
-      <a class="category" href="/computers"><span class="cat-icon material-symbols-outlined">laptop_mac</span><span class="cat-label">Computers</span></a>
-      <a class="category" href="/googlegrocery"><span class="cat-icon material-symbols-outlined">grocery</span><span class="cat-label">Grocery</span></a>
-      <a class="category" href="/googlemusic"><span class="cat-icon material-symbols-outlined">music_note</span><span class="cat-label">Music</span></a>
-      <a class="category" href="/googlepay"><span class="cat-icon material-symbols-outlined">qr_code_scanner</span><span class="cat-label">Google Pay</span></a>
-      <a class="category" href="/electronics"><span class="cat-icon material-symbols-outlined">chair</span><span class="cat-label">Home</span></a>
+      <a class="category" href="/googleclothes" data-auth-required="true"><span class="cat-icon material-symbols-outlined">checkroom</span><span class="cat-label">Fashion</span></a>
+      <a class="category" href="/phones" data-auth-required="true"><span class="cat-icon material-symbols-outlined">smartphone</span><span class="cat-label">Mobiles</span></a>
+      <a class="category" href="/earphones" data-auth-required="true"><span class="cat-icon material-symbols-outlined">headphones</span><span class="cat-label">Audio</span></a>
+      <a class="category" href="/electronics" data-auth-required="true"><span class="cat-icon material-symbols-outlined">devices</span><span class="cat-label">Electronics</span></a>
+      <a class="category" href="/computers" data-auth-required="true"><span class="cat-icon material-symbols-outlined">laptop_mac</span><span class="cat-label">Computers</span></a>
+      <a class="category" href="/googlegrocery" data-auth-required="true"><span class="cat-icon material-symbols-outlined">grocery</span><span class="cat-label">Grocery</span></a>
+      <a class="category" href="/googlemusic" data-auth-required="true"><span class="cat-icon material-symbols-outlined">music_note</span><span class="cat-label">Music</span></a>
+      <button class="category" id="historyRailBtn" type="button"><span class="cat-icon material-symbols-outlined">receipt_long</span><span class="cat-label">Orders</span></button>
+      <a class="category" href="/electronics" data-auth-required="true"><span class="cat-icon material-symbols-outlined">chair</span><span class="cat-label">Home</span></a>
     </section>
 
     <section class="banner-grid">
@@ -454,14 +462,35 @@
     <section class="services">
       <h2>Current services</h2>
       <div class="service-grid">
-        <a class="service-card" href="/phones"><span class="material-symbols-outlined">smartphone</span>Phones</a>
-        <a class="service-card" href="/electronics"><span class="material-symbols-outlined">devices</span>Electronics</a>
-        <a class="service-card" href="/computers"><span class="material-symbols-outlined">laptop_mac</span>Computers</a>
-        <a class="service-card" href="/earphones"><span class="material-symbols-outlined">headphones</span>Earphones</a>
-        <a class="service-card" href="/googleclothes"><span class="material-symbols-outlined">checkroom</span>Fashion</a>
-        <a class="service-card" href="/googlegrocery"><span class="material-symbols-outlined">local_mall</span>Grocery</a>
-        <a class="service-card" href="/googlemusic"><span class="material-symbols-outlined">library_music</span>Music</a>
-        <a class="service-card" href="/googlepay"><span class="material-symbols-outlined">payments</span>Pay</a>
+        <a class="service-card" href="/phones" data-auth-required="true"><span class="material-symbols-outlined">smartphone</span>Phones</a>
+        <a class="service-card" href="/electronics" data-auth-required="true"><span class="material-symbols-outlined">devices</span>Electronics</a>
+        <a class="service-card" href="/computers" data-auth-required="true"><span class="material-symbols-outlined">laptop_mac</span>Computers</a>
+        <a class="service-card" href="/earphones" data-auth-required="true"><span class="material-symbols-outlined">headphones</span>Earphones</a>
+        <a class="service-card" href="/googleclothes" data-auth-required="true"><span class="material-symbols-outlined">checkroom</span>Fashion</a>
+        <a class="service-card" href="/googlegrocery" data-auth-required="true"><span class="material-symbols-outlined">local_mall</span>Grocery</a>
+        <a class="service-card" href="/googlemusic" data-auth-required="true"><span class="material-symbols-outlined">library_music</span>Music</a>
+        <button class="service-card" id="historyServiceBtn" type="button"><span class="material-symbols-outlined">receipt_long</span>Orders & History</button>
+      </div>
+    </section>
+    <section class="services" id="historySection">
+      <h2>My orders and payments</h2>
+      <div class="service-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));align-items:start">
+        <div class="service-card" style="display:block;text-align:left;min-height:220px">
+          <h3 style="margin:0 0 10px;font-size:18px">Orders</h3>
+          <div id="ordersList" class="auth-note">Login to see your order history.</div>
+        </div>
+        <div class="service-card" style="display:block;text-align:left;min-height:220px">
+          <h3 style="margin:0 0 10px;font-size:18px">Payments</h3>
+          <div id="paymentsList" class="auth-note">Payment records will show here.</div>
+        </div>
+        <div class="service-card" style="display:block;text-align:left;min-height:220px">
+          <h3 style="margin:0 0 10px;font-size:18px">Recharges</h3>
+          <div id="rechargesList" class="auth-note">Recharge history will show here.</div>
+        </div>
+        <div class="service-card" style="display:block;text-align:left;min-height:220px">
+          <h3 style="margin:0 0 10px;font-size:18px">Services opened</h3>
+          <div id="servicesList" class="auth-note">Visited services will show here.</div>
+        </div>
       </div>
     </section>
   </main>
@@ -535,6 +564,7 @@
     ];
 
     let cart = {};
+    let historyLoadedForEmail = '';
     const fmt = value => '₹' + Number(value || 0).toLocaleString('en-IN');
     const byId = id => products.find(product => product.id === id);
 
@@ -550,6 +580,128 @@
       return user;
     }
     function userQuery() { return new URLSearchParams({ email: requireUser().email }).toString(); }
+    function resetCartState() {
+      cart = {};
+      renderCart();
+    }
+    function clearAuthForms() {
+      ['loginEmail', 'loginPassword', 'loginOtp', 'signupFullName', 'signupEmail', 'signupPassword', 'signupOtp'].forEach(id => {
+        const node = document.getElementById(id);
+        if (node) node.value = '';
+      });
+      document.getElementById('loginOtp').style.display = 'none';
+      document.getElementById('signupOtp').style.display = 'none';
+      document.getElementById('verifyLoginSubmit').style.display = 'none';
+      document.getElementById('verifySignupSubmit').style.display = 'none';
+      document.getElementById('authStatus').textContent = '';
+    }
+    function renderHistoryGroup(targetId, items, renderItem, emptyText) {
+      const target = document.getElementById(targetId);
+      if (!items || !items.length) {
+        target.innerHTML = `<div class="auth-note">${emptyText}</div>`;
+        return;
+      }
+      target.innerHTML = items.map(renderItem).join('');
+    }
+    function renderOrderItems(items) {
+      if (!items || !items.length) return '<div class="auth-note">No items saved.</div>';
+      return items.map(item => `
+        <div class="auth-note" style="margin-top:6px">
+          ${item.product_name} x ${item.quantity} - ${fmt(item.subtotal || (item.price * item.quantity))}
+        </div>
+      `).join('');
+    }
+    async function loadHistory(force = false) {
+      const user = getCurrentUser();
+      if (!user || !user.email) {
+        historyLoadedForEmail = '';
+        renderHistoryGroup('ordersList', [], () => '', 'Login to see your order history.');
+        renderHistoryGroup('paymentsList', [], () => '', 'Payment records will show here.');
+        renderHistoryGroup('rechargesList', [], () => '', 'Recharge history will show here.');
+        renderHistoryGroup('servicesList', [], () => '', 'Visited services will show here.');
+        return;
+      }
+      if (!force && historyLoadedForEmail === user.email) return;
+      const res = await fetch(`${API_BASE}/history?${new URLSearchParams({ email: user.email })}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Unable to load history');
+      historyLoadedForEmail = user.email;
+      renderHistoryGroup('ordersList', data.orders || [], order => `
+        <div style="padding:10px 0;border-top:1px solid var(--line)">
+          <strong>Order #${order.id}</strong>
+          <div class="auth-note">${order.status} | ${fmt(order.total_amount)} | ${new Date(order.created_at).toLocaleString()}</div>
+          ${renderOrderItems(order.items)}
+        </div>
+      `, 'No orders yet.');
+      renderHistoryGroup('paymentsList', data.payments || [], payment => `
+        <div style="padding:10px 0;border-top:1px solid var(--line)">
+          <strong>${payment.payment_method}</strong>
+          <div class="auth-note">${payment.status} | ${fmt(payment.amount)} | ${new Date(payment.created_at).toLocaleString()}</div>
+          <div class="auth-note">Reference: ${payment.transaction_reference || 'Not provided'}</div>
+        </div>
+      `, 'No payments yet.');
+      renderHistoryGroup('rechargesList', data.recharges || [], recharge => `
+        <div style="padding:10px 0;border-top:1px solid var(--line)">
+          <strong>${recharge.operator_name}</strong>
+          <div class="auth-note">${recharge.mobile_number} | ${fmt(recharge.amount)} | ${new Date(recharge.created_at).toLocaleString()}</div>
+          <div class="auth-note">${recharge.status}</div>
+        </div>
+      `, 'No recharges yet.');
+      renderHistoryGroup('servicesList', data.service_activity || [], activity => `
+        <div style="padding:10px 0;border-top:1px solid var(--line)">
+          <strong>${activity.service_name}</strong>
+          <div class="auth-note">${activity.activity_type} | ${new Date(activity.created_at).toLocaleString()}</div>
+        </div>
+      `, 'No services opened yet.');
+    }
+    function showHistorySection() {
+      document.getElementById('historySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      loadHistory(true).catch(err => {
+        document.getElementById('ordersList').innerHTML = `<div class="auth-note">${err.message}</div>`;
+      });
+    }
+    async function saveServiceActivity(servicePath) {
+      const user = getCurrentUser();
+      if (!user || !user.email) return;
+      try {
+        await fetch(`${API_BASE}/service-activity`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: user.email,
+            service_name: servicePath.replace('/', '') || 'home',
+            service_path: servicePath,
+            activity_type: 'open'
+          })
+        });
+      } catch (e) {}
+    }
+    function redirectToService(servicePath) {
+      saveServiceActivity(servicePath).finally(() => {
+        window.location.href = servicePath;
+      });
+    }
+    function ensureLoggedInForService(servicePath) {
+      const user = getCurrentUser();
+      if (!user || !user.email) {
+        document.getElementById('authStatus').textContent = 'Please login or sign up before opening services.';
+        openAuth('login');
+        return false;
+      }
+      redirectToService(servicePath);
+      return true;
+    }
+    function logout() {
+      localStorage.removeItem(USER_KEY);
+      localStorage.removeItem(PENDING_AUTH_EMAIL_KEY);
+      historyLoadedForEmail = '';
+      document.getElementById('loginLabel').textContent = 'Login';
+      document.getElementById('signupBtn').style.display = '';
+      document.getElementById('logoutBtn').style.display = 'none';
+      clearAuthForms();
+      resetCartState();
+      loadHistory().catch(() => {});
+    }
 
     function renderProducts(targetId, list) {
       const target = document.getElementById(targetId);
@@ -712,14 +864,21 @@
       cart = {};
       renderCart();
       setStatus(`Order #${data.order_id} placed. ${data.email_message || 'Receipt email updated.'}`);
+      historyLoadedForEmail = '';
+      loadHistory(true).catch(() => {});
     }
 
     function loadUser() {
       try {
         const user = getCurrentUser();
-        if (user && user.username) {
-          document.getElementById('loginLabel').textContent = user.username;
+        if (user && user.email) {
+          document.getElementById('loginLabel').textContent = user.username || user.email;
           document.getElementById('signupBtn').style.display = 'none';
+          document.getElementById('logoutBtn').style.display = '';
+        } else {
+          document.getElementById('loginLabel').textContent = 'Login';
+          document.getElementById('signupBtn').style.display = '';
+          document.getElementById('logoutBtn').style.display = 'none';
         }
       } catch (e) {}
     }
@@ -796,13 +955,15 @@
       localStorage.removeItem(PENDING_AUTH_EMAIL_KEY);
       document.getElementById('loginLabel').textContent = user.username || user.email;
       document.getElementById('signupBtn').style.display = 'none';
+      document.getElementById('logoutBtn').style.display = '';
       document.getElementById('authModal').classList.remove('open');
-      document.getElementById('authStatus').textContent = '';
-      document.getElementById('loginOtp').style.display = 'none';
-      document.getElementById('signupOtp').style.display = 'none';
-      document.getElementById('verifyLoginSubmit').style.display = 'none';
-      document.getElementById('verifySignupSubmit').style.display = 'none';
+      clearAuthForms();
       await loadCart();
+      await loadHistory(true);
+      const redirectPath = new URLSearchParams(window.location.search).get('redirect');
+      if (redirectPath && redirectPath.startsWith('/')) {
+        window.location.href = redirectPath;
+      }
     }
 
     renderProducts('grabProducts', products.slice(0, 4));
@@ -811,7 +972,10 @@
       const add = event.target.closest('[data-add]');
       if (add) addToCart(add.dataset.add);
     });
-    document.getElementById('cartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartBtn').onclick = () => {
+      try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
+      document.getElementById('cartDrawer').classList.add('open');
+    };
     document.getElementById('closeCart').onclick = () => document.getElementById('cartDrawer').classList.remove('open');
     document.getElementById('emptyCart').onclick = () => {
       clearCartInDb().catch(() => setStatus('Cart emptied locally. Backend not reachable.'));
@@ -819,8 +983,28 @@
       renderCart();
     };
     document.getElementById('checkoutBtn').onclick = () => placeOrder().catch(err => setStatus(err.message));
-    document.getElementById('loginBtn').onclick = () => openAuth('login');
+    document.getElementById('loginBtn').onclick = () => {
+      const user = getCurrentUser();
+      if (user && user.email) {
+        showHistorySection();
+        return;
+      }
+      openAuth('login');
+    };
     document.getElementById('signupBtn').onclick = () => openAuth('signup');
+    document.getElementById('logoutBtn').onclick = logout;
+    document.getElementById('ordersBtn').onclick = () => {
+      try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
+      showHistorySection();
+    };
+    document.getElementById('historyRailBtn').onclick = () => {
+      try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
+      showHistorySection();
+    };
+    document.getElementById('historyServiceBtn').onclick = () => {
+      try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
+      showHistorySection();
+    };
     document.getElementById('closeAuth').onclick = () => document.getElementById('authModal').classList.remove('open');
     document.getElementById('loginTab').onclick = () => setAuthMode('login');
     document.getElementById('signupTab').onclick = () => setAuthMode('signup');
@@ -834,8 +1018,17 @@
       renderProducts('grabProducts', results.slice(0, 4));
       renderProducts('popularProducts', results.slice(4, 8));
     });
+    document.querySelectorAll('[data-auth-required="true"]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        ensureLoggedInForService(link.getAttribute('href'));
+      });
+    });
     loadUser();
     loadCart();
+    loadHistory().catch(() => {});
+    const launchAuth = new URLSearchParams(window.location.search).get('auth');
+    if (launchAuth === 'login' || launchAuth === 'signup') openAuth(launchAuth);
   </script>
 </body>
 </html>

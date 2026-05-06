@@ -81,6 +81,11 @@ function getCurrentUser(){
   return null;
 }
 
+function redirectHomeForLogin(){
+  const next = encodeURIComponent(location.pathname);
+  window.location.href = `/?auth=login&redirect=${next}`;
+}
+
 function requireUser(){
   const user = getCurrentUser();
   if(!user || !user.email) throw new Error('Please login on the home page before using cart checkout.');
@@ -348,6 +353,10 @@ function initHero(){
 
 /* preloader & initial render */
 window.addEventListener('load', () => {
+  if(!getCurrentUser()){
+    redirectHomeForLogin();
+    return;
+  }
   if(window.gsap) gsap.to(preloader,{opacity:0,duration:.6,onComplete:()=>preloader.style.display='none'});
   products = catalog[category] || [];
   renderGrid(products); renderCarousel(products); initHero(); renderCart(); loadCartFromDb(); revealOnScroll();

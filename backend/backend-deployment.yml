@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend-container
-          image: 730335281328.dkr.ecr.us-east-1.amazonaws.com/shopping-site-backend:d51afa58e8fafb48f8603986ed28241760f4a44d
+          image: 413117505476.dkr.ecr.us-east-1.amazonaws.com/shopping-site-backend:2fbac7777e9d507a82f6a044ef5405e920cca29f
           ports:
             - containerPort: 5000
           envFrom:

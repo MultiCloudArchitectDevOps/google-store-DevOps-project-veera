@@ -5,6 +5,18 @@
   <meta name="author" content="Veera Sir">
 <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            try {
+                const user = JSON.parse(localStorage.getItem('googleStoreUser') || 'null');
+                if (!user || !user.email) {
+                    window.location.replace('/?auth=login&redirect=' + encodeURIComponent(window.location.pathname));
+                }
+            } catch (e) {
+                window.location.replace('/?auth=login&redirect=' + encodeURIComponent(window.location.pathname));
+            }
+        })();
+    </script>
     <title>Google Music</title>
     <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
