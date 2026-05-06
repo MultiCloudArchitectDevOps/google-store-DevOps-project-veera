@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: computers
-        image: 730335281328.dkr.ecr.us-east-1.amazonaws.com/shopping-site-computers:f3fc02b3b79c20d892fe623c6fe62b84f7824f84
+        image: 730335281328.dkr.ecr.us-east-1.amazonaws.com/shopping-site-computers:d51afa58e8fafb48f8603986ed28241760f4a44d
         ports:
         - containerPort: 80
