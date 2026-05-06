@@ -273,7 +273,7 @@ def build_order_receipt(order_payload):
     html_body = f"""
     <div style="font-family:Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#202124;">
       <h2 style="margin-top:0;color:#1a73e8;">multicloud devops veera sir store Receipt</h2>
-      <p>Your order <strong>#{order_payload['id']}</strong> has been placed successfully.</p>
+      <p>Your order <strong>#{order_payload['id']}</strong> has been placed successfully on akki.</p>
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin:16px 0;background:#f8fafc;">
         <h3 style="margin:0 0 8px;color:#0f172a;">Customer Details</h3>
