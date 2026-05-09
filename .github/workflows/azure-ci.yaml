@@ -9,7 +9,7 @@ env:
   ACR_NAME: veeranarni
   ACR_LOGIN_SERVER: veeranarni.azurecr.io
   R_GROUP: microservices-app
-  REGION: eastus
+  REGION: East Asia
 
   FRONTEND_SERVICES: "main electronics phones computers earphones googlemusic googlepay googleclothes googlegrocery"
   BACKEND_SERVICE: "backend"
