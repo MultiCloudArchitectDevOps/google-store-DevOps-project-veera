@@ -8,6 +8,8 @@ on:
 env:
   ACR_NAME: veeranarni
   ACR_LOGIN_SERVER: veeranarni.azurecr.io
+  R_GROUP: microservices-app
+  REGION: eastus
 
   FRONTEND_SERVICES: "main electronics phones computers earphones googlemusic googlepay googleclothes googlegrocery"
   BACKEND_SERVICE: "backend"
@@ -27,7 +29,35 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ secrets.GIT_PAT }}
-
+      # -------------------------
+      # Check/Create Resource Group
+      # -------------------------
+      - name: 📁 Create Resource Group if not exists
+        run: |
+      
+          if az group exists --name $R_GROUP; then
+            echo "Resource Group already exists"
+          else
+            az group create \
+              --name $R_GROUP \
+              --location $REGION
+          fi
+      
+        # -------------------------
+        # Check/Create Azure Container Registry
+        # -------------------------
+      - name: 📦 Create Azure Container Registry if not exists
+        run: |
+      
+          if az acr show --name $ACR_NAME --resource-group $R_GROUP > /dev/null 2>&1; then
+            echo "ACR already exists"
+          else
+            az acr create \
+              --resource-group $R_GROUP \
+              --name $ACR_NAME \
+              --sku Basic \
+              --admin-enabled true
+          fi
       # -------------------------
       # Azure Login
       # -------------------------
