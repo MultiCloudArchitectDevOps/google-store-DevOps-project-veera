@@ -6,8 +6,8 @@ on:
       - main
 
 env:
-  ACR_NAME: youracrname
-  ACR_LOGIN_SERVER: youracrname.azurecr.io
+  ACR_NAME: narni
+  ACR_LOGIN_SERVER: narni.azurecr.io
 
   FRONTEND_SERVICES: "main electronics phones computers earphones googlemusic googlepay googleclothes googlegrocery"
   BACKEND_SERVICE: "backend"
