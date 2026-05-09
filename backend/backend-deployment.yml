@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend-container
-          image: narni.azurecr.io/shopping-site-backend:50e4ae1a4aa4f49326af665d9b08ffd2cc4878ae
+          image: veeranarni.azurecr.io/shopping-site-backend:61cf3402629c0a65a510e587efb4619a4d6fae2f
           ports:
             - containerPort: 5000
           envFrom:
