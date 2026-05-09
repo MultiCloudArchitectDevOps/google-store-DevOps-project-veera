@@ -7,7 +7,7 @@ on:
 
 env:
   ACR_NAME: veeranarni
-  ACR_LOGIN_SERVER: veera-narni.azurecr.io
+  ACR_LOGIN_SERVER: veeranarni.azurecr.io
 
   FRONTEND_SERVICES: "main electronics phones computers earphones googlemusic googlepay googleclothes googlegrocery"
   BACKEND_SERVICE: "backend"
