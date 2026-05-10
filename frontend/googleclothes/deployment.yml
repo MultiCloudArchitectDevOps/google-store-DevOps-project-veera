@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: googleclothes
-        image: veeranarni.azurecr.io/shopping-site-googleclothes:9dba838a92583af6ed4b20e4aa8e7708cc8e338a
+        image: veeranarni.azurecr.io/shopping-site-googleclothes:ca86829e30015c4a7b380e45945c08aefb7778db
         ports:
         - containerPort: 80
