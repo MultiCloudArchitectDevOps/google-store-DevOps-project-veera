@@ -28,7 +28,12 @@ def add_cors_headers(response):
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return response
 
-
+# db_config = {
+#     "host": os.getenv("DB_HOST", ""),
+#     "user": os.getenv("DB_USER", ""),
+#     "password": os.getenv("DB_PASSWORD", ""),
+#     "database": os.getenv("DB_NAME", "cloud"),
+# }
 db_config = {
     "host": os.getenv("DB_HOST"),
     "user": os.getenv("DB_USER"),
@@ -36,12 +41,22 @@ db_config = {
     "database": os.getenv("DB_NAME"),
 }
 
-# db_config = {
-#     "host": os.getenv("DB_HOST", ""),
-#     "user": os.getenv("DB_USER", ""),
-#     "password": os.getenv("DB_PASSWORD", ""),
-#     "database": os.getenv("DB_NAME", "cloud"),
-# }
+# TEST RDS CONNECTION
+try:
+    connection = pymysql.connect(
+        host=db_config["host"],
+        user=db_config["user"],
+        password=db_config["password"],
+        database=db_config["database"]
+    )
+
+    print("✅ RDS Connected Successfully!")
+
+    connection.close()
+
+except Exception as e:
+    print("❌ RDS Connection Failed")
+    print(e)
 
 app.config.update(
     MAIL_SERVER=os.getenv("MAIL_SERVER", "smtp.gmail.com"),
