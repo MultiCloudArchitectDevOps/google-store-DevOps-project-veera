@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: computers
-        image: veeranarni.azurecr.io/shopping-site-computers:6f5540180be046252c1af654bea9428e75026a96
+        image: veeranarni.azurecr.io/shopping-site-computers:9dba838a92583af6ed4b20e4aa8e7708cc8e338a
         ports:
         - containerPort: 80
