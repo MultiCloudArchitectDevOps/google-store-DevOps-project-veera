@@ -4,6 +4,7 @@ import re
 import threading
 from html import escape
 from datetime import datetime, timedelta
+from dotenv import load_dotenv
 
 import pymysql
 from flask import Flask, jsonify, request
