@@ -1,162 +1,162 @@
-name: CI/CD for Shopping Site (Frontend + Backend) - Azure
+# name: CI/CD for Shopping Site (Frontend + Backend) - Azure
 
-on:
-  push:
-    branches:
-      - main
+# on:
+#   push:
+#     branches:
+#       - main
 
-env:
-  ACR_NAME: veeranarni
-  ACR_LOGIN_SERVER: veeranarni.azurecr.io
-  R_GROUP: microservices-app
-  REGION: East Asia
+# env:
+#   ACR_NAME: veeranarni
+#   ACR_LOGIN_SERVER: veeranarni.azurecr.io
+#   R_GROUP: microservices-app
+#   REGION: East Asia
 
-  FRONTEND_SERVICES: "main electronics phones computers earphones googlemusic googlepay googleclothes googlegrocery"
-  BACKEND_SERVICE: "backend"
+#   FRONTEND_SERVICES: "main electronics phones computers earphones googlemusic googlepay googleclothes googlegrocery"
+#   BACKEND_SERVICE: "backend"
 
-permissions:
-  contents: write
+# permissions:
+#   contents: write
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
 
-    steps:
-      # -------------------------
-      # Checkout
-      # -------------------------
-      - name: 🧾 Checkout repository
-        uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.GIT_PAT }}
+#     steps:
+#       # -------------------------
+#       # Checkout
+#       # -------------------------
+#       - name: 🧾 Checkout repository
+#         uses: actions/checkout@v4
+#         with:
+#           token: ${{ secrets.GIT_PAT }}
           
-            # -------------------------
-      # Azure Login
-      # -------------------------
-      - name: 🔐 Login to Azure
-        uses: azure/login@v2
-        with:
-          creds: ${{ secrets.AZURE_CREDENTIALS }}
+#             # -------------------------
+#       # Azure Login
+#       # -------------------------
+#       - name: 🔐 Login to Azure
+#         uses: azure/login@v2
+#         with:
+#           creds: ${{ secrets.AZURE_CREDENTIALS }}
       
-      # -------------------------
-      # Verify Azure Login
-      # -------------------------
-      - name: ✅ Verify Azure Account
-        run: |
-          az account show
+#       # -------------------------
+#       # Verify Azure Login
+#       # -------------------------
+#       - name: ✅ Verify Azure Account
+#         run: |
+#           az account show
       
-      # -------------------------
-      # Create Resource Group if not exists
-      # -------------------------
-      - name: 📁 Create Resource Group if not exists
-        run: |
+#       # -------------------------
+#       # Create Resource Group if not exists
+#       # -------------------------
+#       - name: 📁 Create Resource Group if not exists
+#         run: |
       
-          RG_EXISTS=$(az group exists --name "$R_GROUP")
+#           RG_EXISTS=$(az group exists --name "$R_GROUP")
       
-          echo "RG Exists: $RG_EXISTS"
+#           echo "RG Exists: $RG_EXISTS"
       
-          if [ "$RG_EXISTS" = "true" ]; then
-            echo "Resource Group already exists"
-          else
-            echo "Creating Resource Group..."
+#           if [ "$RG_EXISTS" = "true" ]; then
+#             echo "Resource Group already exists"
+#           else
+#             echo "Creating Resource Group..."
       
-            az group create \
-              --name "$R_GROUP" \
-              --location "$REGION"
-          fi
+#             az group create \
+#               --name "$R_GROUP" \
+#               --location "$REGION"
+#           fi
       
-      # -------------------------
-      # Create ACR if not exists
-      # -------------------------
-      - name: 📦 Create Azure Container Registry if not exists
-        run: |
+#       # -------------------------
+#       # Create ACR if not exists
+#       # -------------------------
+#       - name: 📦 Create Azure Container Registry if not exists
+#         run: |
       
-          if az acr show \
-            --name "$ACR_NAME" \
-            --resource-group "$R_GROUP" > /dev/null 2>&1; then
+#           if az acr show \
+#             --name "$ACR_NAME" \
+#             --resource-group "$R_GROUP" > /dev/null 2>&1; then
       
-            echo "ACR already exists"
+#             echo "ACR already exists"
       
-          else
+#           else
       
-            echo "Creating ACR..."
+#             echo "Creating ACR..."
       
-            az acr create \
-              --resource-group "$R_GROUP" \
-              --name "$ACR_NAME" \
-              --sku Basic \
-              --admin-enabled true
+#             az acr create \
+#               --resource-group "$R_GROUP" \
+#               --name "$ACR_NAME" \
+#               --sku Basic \
+#               --admin-enabled true
       
-          fi
+#           fi
       
-      # -------------------------
-      # Login to ACR
-      # -------------------------
-      - name: 🔐 Login to Azure Container Registry
-        run: |
-          az acr login --name "$ACR_NAME"
+#       # -------------------------
+#       # Login to ACR
+#       # -------------------------
+#       - name: 🔐 Login to Azure Container Registry
+#         run: |
+#           az acr login --name "$ACR_NAME"
 
-      # -------------------------
-      # Build & Push Images
-      # -------------------------
-      - name: 🛠 Build and Push Docker Images
-        run: |
-          set -e
+#       # -------------------------
+#       # Build & Push Images
+#       # -------------------------
+#       - name: 🛠 Build and Push Docker Images
+#         run: |
+#           set -e
 
-          IMAGE_TAG="${GITHUB_SHA}"
+#           IMAGE_TAG="${GITHUB_SHA}"
 
-          # -------- Frontend --------
-          for service in $FRONTEND_SERVICES; do
+#           # -------- Frontend --------
+#           for service in $FRONTEND_SERVICES; do
 
-            FOLDER="frontend/$service"
-            REPO_NAME="shopping-site-$service"
+#             FOLDER="frontend/$service"
+#             REPO_NAME="shopping-site-$service"
 
-            IMAGE_URI="$ACR_LOGIN_SERVER/$REPO_NAME:$IMAGE_TAG"
+#             IMAGE_URI="$ACR_LOGIN_SERVER/$REPO_NAME:$IMAGE_TAG"
 
-            if [ ! -f "$FOLDER/Dockerfile" ]; then
-              echo "⚠️ No Dockerfile in $FOLDER, skipping..."
-              continue
-            fi
+#             if [ ! -f "$FOLDER/Dockerfile" ]; then
+#               echo "⚠️ No Dockerfile in $FOLDER, skipping..."
+#               continue
+#             fi
 
-            echo "🚀 Building $service"
+#             echo "🚀 Building $service"
 
-            docker build -t $IMAGE_URI $FOLDER
-            docker push $IMAGE_URI
+#             docker build -t $IMAGE_URI $FOLDER
+#             docker push $IMAGE_URI
 
-            sed -i "s|image:.*|image: $IMAGE_URI|g" "$FOLDER/deployment.yml"
+#             sed -i "s|image:.*|image: $IMAGE_URI|g" "$FOLDER/deployment.yml"
 
-          done
+#           done
 
-          # -------- Backend --------
-          FOLDER="backend"
-          REPO_NAME="shopping-site-backend"
+#           # -------- Backend --------
+#           FOLDER="backend"
+#           REPO_NAME="shopping-site-backend"
 
-          IMAGE_URI="$ACR_LOGIN_SERVER/$REPO_NAME:$IMAGE_TAG"
+#           IMAGE_URI="$ACR_LOGIN_SERVER/$REPO_NAME:$IMAGE_TAG"
 
-          echo "🚀 Building backend"
+#           echo "🚀 Building backend"
 
-          docker build -t $IMAGE_URI $FOLDER
-          docker push $IMAGE_URI
+#           docker build -t $IMAGE_URI $FOLDER
+#           docker push $IMAGE_URI
 
-          sed -i "s|image:.*|image: $IMAGE_URI|g" "$FOLDER/backend-deployment.yml"
+#           sed -i "s|image:.*|image: $IMAGE_URI|g" "$FOLDER/backend-deployment.yml"
 
-      # -------------------------
-      # Commit YAML changes
-      # -------------------------
-      - name: 🔄 Commit updated YAML files
-        run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
+#       # -------------------------
+#       # Commit YAML changes
+#       # -------------------------
+#       - name: 🔄 Commit updated YAML files
+#         run: |
+#           git config --global user.name "GitHub Actions"
+#           git config --global user.email "actions@github.com"
 
-          git add frontend/**/deployment.yml backend/backend-deployment.yml
+#           git add frontend/**/deployment.yml backend/backend-deployment.yml
 
-          git commit -m "🔄 Update image tags after build [skip ci]" || echo "No changes"
+#           git commit -m "🔄 Update image tags after build [skip ci]" || echo "No changes"
 
-          git push origin main || echo "Nothing to push"
+#           git push origin main || echo "Nothing to push"
 
-      # -------------------------
-      # Skip Loop
-      # -------------------------
-      - name: 🧠 Skip loop if commit was automated
-        if: contains(github.event.head_commit.message, '[skip ci]')
-        run: echo "Skipping re-triggered build"
+#       # -------------------------
+#       # Skip Loop
+#       # -------------------------
+#       - name: 🧠 Skip loop if commit was automated
+#         if: contains(github.event.head_commit.message, '[skip ci]')
+#         run: echo "Skipping re-triggered build"
