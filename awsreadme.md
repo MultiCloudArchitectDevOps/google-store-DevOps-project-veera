@@ -33,7 +33,7 @@ nohup python3 app.py > app.log 2>&1 &
 ### Frontend Deployment
 
 - clone the repo
-- sitch to frontend
+- swith to frontend
 - install the dependyncies
 
 ```
@@ -42,16 +42,16 @@ sudo  yum install nginx -y
 sudo systemctl start nginx
 sudo systemctl enable  nginx
 ```
-- change the backend  priavte ip or loadbalncer url on ```frontend/main``` nginx.conf and copy to nginx proxy path
+- change the backend  priavte ip or loadbalncer url on ```main``` nginx.conf and copy to nginx proxy path
 ```
- sudo cp -r frontend/main/nginx.conf  /etc/nginx/conf.d/default.conf
+ sudo cp -r main/nginx.conf  /etc/nginx/conf.d/default.conf
 
 ```
 - after this copy the   files to nginx path
 - run this command this command form frontend path 
 ```
 sudo cp -r * /usr/share/nginx/html/
-sudo cp -r main/*    /usr/share/nginx/html/
+sudo cp -r main/* /usr/share/nginx/html/
 ```
 - restart the nginx and verify proxy
 
