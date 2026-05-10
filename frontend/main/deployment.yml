@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: main-frontend
-        image: veeranarni.azurecr.io/shopping-site-main:db7aa5263feed7b328d246f567415a2d70020a32
+        image: veeranarni.azurecr.io/shopping-site-main:6f5540180be046252c1af654bea9428e75026a96
         ports:
         - containerPort: 80
 ---

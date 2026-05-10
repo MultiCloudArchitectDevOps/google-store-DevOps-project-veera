@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: phones
-        image: veeranarni.azurecr.io/shopping-site-phones:db7aa5263feed7b328d246f567415a2d70020a32
+        image: veeranarni.azurecr.io/shopping-site-phones:6f5540180be046252c1af654bea9428e75026a96
         ports:
         - containerPort: 80
