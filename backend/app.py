@@ -4,7 +4,6 @@ import re
 import threading
 from html import escape
 from datetime import datetime, timedelta
-from dotenv import load_dotenv
 
 import pymysql
 from flask import Flask, jsonify, request
@@ -28,35 +27,13 @@ def add_cors_headers(response):
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
     return response
 
-# db_config = {
-#     "host": os.getenv("DB_HOST", ""),
-#     "user": os.getenv("DB_USER", ""),
-#     "password": os.getenv("DB_PASSWORD", ""),
-#     "database": os.getenv("DB_NAME", "cloud"),
-# }
+
 db_config = {
-    "host": os.getenv("DB_HOST"),
-    "user": os.getenv("DB_USER"),
-    "password": os.getenv("DB_PASSWORD"),
-    "database": os.getenv("DB_NAME"),
+    "host": os.getenv("DB_HOST", ""),
+    "user": os.getenv("DB_USER", ""),
+    "password": os.getenv("DB_PASSWORD", ""),
+    "database": os.getenv("DB_NAME", "cloud"),
 }
-
-# TEST RDS CONNECTION
-try:
-    connection = pymysql.connect(
-        host=db_config["host"],
-        user=db_config["user"],
-        password=db_config["password"],
-        database=db_config["database"]
-    )
-
-    print("✅ RDS Connected Successfully!")
-
-    connection.close()
-
-except Exception as e:
-    print("❌ RDS Connection Failed")
-    print(e)
 
 app.config.update(
     MAIL_SERVER=os.getenv("MAIL_SERVER", "smtp.gmail.com"),
@@ -243,8 +220,8 @@ def build_order_receipt(order_payload):
     ) or "No item details found."
 
     text_body = (
-        f"Hello {order_payload['shipping_name']},\n\n"
-        f"Your Google Store order #{order_payload['id']} has been placed successfully.\n\n"
+        f"Hello Narni {order_payload['shipping_name']},\n\n"
+        f"Your Google Store order In  Multicloud Devops by Veera Sir Nareshit Microservices Ecommerce website #{order_payload['id']} has been placed successfully.\n\n"
         "Customer Details\n"
         "----------------\n"
         f"Name: {order_payload['shipping_name']}\n"
@@ -296,7 +273,7 @@ def build_order_receipt(order_payload):
     html_body = f"""
     <div style="font-family:Arial,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#202124;">
       <h2 style="margin-top:0;color:#1a73e8;">multicloud devops veera sir store Receipt</h2>
-      <p>Your order <strong>#{order_payload['id']}</strong> has been placed successfully on akki.</p>
+      <p>Your order <strong>#{order_payload['id']}</strong> has been placed successfully.</p>
 
       <div style="border:1px solid #e5e7eb;border-radius:10px;padding:14px;margin:16px 0;background:#f8fafc;">
         <h3 style="margin:0 0 8px;color:#0f172a;">Customer Details</h3>
@@ -375,7 +352,7 @@ def send_order_receipt_email_async(order_payload):
 def build_recharge_receipt(recharge_payload):
     text_body = (
         f"Hello {recharge_payload['email']},\n\n"
-        f"Your Google Pay recharge #{recharge_payload['id']} has been saved successfully.\n\n"
+        f"Your Google Pay recharge In  Multicloud Devops by Veera Sir Nareshit Microservices Ecommerce website #{recharge_payload['id']} has been saved successfully.\n\n"
         "Recharge Details\n"
         "----------------\n"
         f"Mobile Number: {recharge_payload['mobile_number']}\n"
@@ -550,7 +527,7 @@ def signup_request():
             sender=app.config["MAIL_USERNAME"],
             recipients=[email],
         )
-        msg.body = f"Hello {username}, your registration OTP is {otp}. It expires in 10 minutes."
+        msg.body = f"Hello {username},harshi your registration OTP for Multicloud Devops by Veera Sir Nareshit Microservices Ecommerce website is {otp}. It expires in 10 minutes."
         mail.send(msg)
         return jsonify({"message": "OTP sent to email!"}), 200
     except Exception as exc:
@@ -675,7 +652,7 @@ def login_request():
             sender=app.config["MAIL_USERNAME"],
             recipients=[email],
         )
-        msg.body = f"Hi, welcome to Multicloud DevOps by Veera Sir Naresh IT  Your login OTP for our ecommerce website  {otp}. It expires in 5 minutes."
+        msg.body = f"Your login OTP for Multicloud Devops by Veera Sir Nareshit Microservices Ecommerce website is {otp}. It expires in 5 minutes."
         mail.send(msg)
         return jsonify({"message": "OTP sent to email", "otp_required": True}), 200
     except Exception as exc:
